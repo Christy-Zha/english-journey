@@ -1,0 +1,21 @@
+{
+ "name": "半年英语练习",
+ "short_name": "英语练习",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#fdf5f7",
+ "theme_color": "#fbe4ec",
+ "icons": [
+  {
+   "src": "icon-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
