@@ -47,7 +47,7 @@ section.view{display:none}section.view.on{display:block}
 .greet{border-radius:24px;padding:22px;margin-bottom:16px;background:linear-gradient(135deg,#fff 0%,#fdeef3 60%,#f4eefc 100%);border:1px solid var(--line);position:relative;overflow:hidden}
 .greet::after{content:"";position:absolute;right:-40px;top:-40px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(194,154,91,.18),transparent 70%)}
 .greet .hi{font-size:15px;color:var(--rosed);font-weight:600}
-.greet .q{font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif;font-size:clamp(21px,3.6vw,27px);line-height:1.45;margin:0 0 6px;max-width:30em}
+.greet .q{font-family:Georgia,"Songti SC",serif;font-style:italic;font-weight:700;color:var(--rosed);font-size:clamp(28px,5vw,36px);line-height:1.2;margin:0}
 .greet .en{font-family:Georgia,serif;font-style:italic;color:var(--mut)}
 .hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;margin-bottom:16px}
 .ring{width:146px;height:146px;position:relative}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
@@ -102,7 +102,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px;bord
 <main class="wrap">
 
 <section class="view" id="v-today">
-  <div class="greet"><div class="q" id="quote"></div><div class="en" id="quoteEn"></div></div>
+  <div class="greet"><div class="q">Hi, Christy</div></div>
   <div id="setupTip" class="card hide" style="margin-bottom:16px;border-color:var(--gold)"><b>还没有开启手机电脑同步</b><p class="sm" style="margin:6px 0">现在的打卡只存在这台设备上。到“设置”里填一次 GitHub 令牌，手机和电脑就会自动同步。</p><a href="#settings">去设置</a></div>
   <div class="card hero">
     <div class="ring"><svg viewBox="0 0 120 120"><defs><linearGradient id="rg"><stop offset="0" stop-color="#9a82c9"/><stop offset="1" stop-color="#d4628a"/></linearGradient></defs><circle cx="60" cy="60" r="52" fill="none" stroke="#fbe6ee" stroke-width="12"/><circle id="ringArc" cx="60" cy="60" r="52" fill="none" stroke="url(#rg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 400"/></svg>
@@ -401,7 +401,6 @@ function fmt(ms){const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(
 function picks(d){const n=Math.max(1,dayNo(d)),alt=dayDoc(d).alt||{};return{il:BBC[(n-1+(alt.il||0))%BBC.length],fl:TED[(n-1+(alt.fl||0))%TED.length]}}
 function renderToday(){
  const d=today(),n=dayNo(d),ph=phaseOf(Math.max(1,n)),dd=dayDoc(d),t=TG[ph],p=pctOf(d),h=bjHour();
- const q=QUOTES[(Math.max(1,n)-1)%QUOTES.length];$('quote').textContent=p>=1?'今天全部达标，你真的很棒。好好休息，明天见。':q[0];$('quoteEn').textContent=p>=1?'All done for today. You did beautifully.':q[1];
  $('setupTip').classList.toggle('hide',!!ready());
  $('dayTitle').textContent=n<1?'还有 '+(1-n)+' 天开始':n>TOTAL?'半年计划已完成':'第 '+n+' 天 / '+TOTAL;
  $('phaseLine').textContent='阶段 '+(ph+1)+'：'+PHASES[ph].name+' · '+PHASES[ph].focus;
