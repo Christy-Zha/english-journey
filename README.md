@@ -24,6 +24,6 @@
 
 ## 部署
 
-1. 把 `index.html`、`manifest.json`、`icon-180.png`、`icon-512.png` 和 `.nojekyll` 放到一个公开仓库的根目录。
+1. 把 `index.html`、`manifest.json`、`icon-pink-180.png`、`icon-pink-512.png` 和 `.nojekyll` 放到一个公开仓库的根目录。
 2. 进入 Settings → Pages，选择从分支 `main`、文件夹 `/ (root)` 部署。
 3. 用 Safari 打开 Pages 地址，点“分享”→“添加到主屏幕”。

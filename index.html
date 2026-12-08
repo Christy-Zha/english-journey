@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://api.github.com; manifest-src 'self'">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-pink-180.png">
+<link rel="icon" href="icon-pink-180.png">
 <title>半年英语练习</title>
 <style>
 /* 粉色精英手账风：腮红粉底、玫瑰粉主色、薰衣草紫辅助、香槟金点缀 */
@@ -47,7 +47,7 @@ section.view{display:none}section.view.on{display:block}
 .greet{border-radius:24px;padding:22px;margin-bottom:16px;background:linear-gradient(135deg,#fff 0%,#fdeef3 60%,#f4eefc 100%);border:1px solid var(--line);position:relative;overflow:hidden}
 .greet::after{content:"";position:absolute;right:-40px;top:-40px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(194,154,91,.18),transparent 70%)}
 .greet .hi{font-size:15px;color:var(--rosed);font-weight:600}
-.greet .q{font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif;font-size:clamp(21px,3.6vw,27px);line-height:1.45;margin:8px 0 6px;max-width:30em}
+.greet .q{font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif;font-size:clamp(21px,3.6vw,27px);line-height:1.45;margin:0 0 6px;max-width:30em}
 .greet .en{font-family:Georgia,serif;font-style:italic;color:var(--mut)}
 .hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;margin-bottom:16px}
 .ring{width:146px;height:146px;position:relative}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
@@ -102,7 +102,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px;bord
 <main class="wrap">
 
 <section class="view" id="v-today">
-  <div class="greet"><div class="hi" id="hi">你好</div><div class="q" id="quote"></div><div class="en" id="quoteEn"></div></div>
+  <div class="greet"><div class="q" id="quote"></div><div class="en" id="quoteEn"></div></div>
   <div id="setupTip" class="card hide" style="margin-bottom:16px;border-color:var(--gold)"><b>还没有开启手机电脑同步</b><p class="sm" style="margin:6px 0">现在的打卡只存在这台设备上。到“设置”里填一次 GitHub 令牌，手机和电脑就会自动同步。</p><a href="#settings">去设置</a></div>
   <div class="card hero">
     <div class="ring"><svg viewBox="0 0 120 120"><defs><linearGradient id="rg"><stop offset="0" stop-color="#9a82c9"/><stop offset="1" stop-color="#d4628a"/></linearGradient></defs><circle cx="60" cy="60" r="52" fill="none" stroke="#fbe6ee" stroke-width="12"/><circle id="ringArc" cx="60" cy="60" r="52" fill="none" stroke="url(#rg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 400"/></svg>
@@ -202,8 +202,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px;bord
       <p class="xs mut" style="margin:8px 0 0">令牌只保存在这台设备的浏览器里，不会写进仓库或公开页面。只给它“这一个私有仓库的 Contents 读写”权限，即使泄露也碰不到你的其他数据。设备丢了，到 GitHub 设置里删掉这个令牌即可。</p></div>
     <div>
       <div class="card"><h3>个人设置</h3>
-        <div class="field"><label for="sName">怎么称呼你</label><input id="sName" placeholder="首页问候用，只存在这台设备"></div>
-        <div class="field"><label for="startDate">计划开始日期</label><input type="date" id="startDate" style="width:auto"><span class="xs mut" id="endDate" style="margin-left:8px"></span></div>
+                <div class="field"><label for="startDate">计划开始日期</label><input type="date" id="startDate" style="width:auto"><span class="xs mut" id="endDate" style="margin-left:8px"></span></div>
         <p class="xs mut" style="margin:8px 0 0">日期统一按北京时间计算，电脑系统时区不同也不影响。</p></div>
       <div class="card" style="margin-top:16px"><h3>导入 / 备份</h3>
         <p class="sm mut" style="margin:6px 0">在 Claude 版的“进度”页点“复制全部数据”，粘贴到这里导入，记录会合并进来，不会覆盖。</p>
@@ -402,7 +401,6 @@ function fmt(ms){const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(
 function picks(d){const n=Math.max(1,dayNo(d)),alt=dayDoc(d).alt||{};return{il:BBC[(n-1+(alt.il||0))%BBC.length],fl:TED[(n-1+(alt.fl||0))%TED.length]}}
 function renderToday(){
  const d=today(),n=dayNo(d),ph=phaseOf(Math.max(1,n)),dd=dayDoc(d),t=TG[ph],p=pctOf(d),h=bjHour();
- $('hi').textContent=(h<11?'早安':h<14?'午安':h<18?'下午好':'晚上好')+(cfg.name?'，'+cfg.name:'')+(p>=1?' · 今天的任务全部完成啦':'');
  const q=QUOTES[(Math.max(1,n)-1)%QUOTES.length];$('quote').textContent=p>=1?'今天全部达标，你真的很棒。好好休息，明天见。':q[0];$('quoteEn').textContent=p>=1?'All done for today. You did beautifully.':q[1];
  $('setupTip').classList.toggle('hide',!!ready());
  $('dayTitle').textContent=n<1?'还有 '+(1-n)+' 天开始':n>TOTAL?'半年计划已完成':'第 '+n+' 天 / '+TOTAL;
@@ -526,8 +524,7 @@ $('libCat').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 $('libAcc').addEventListener('click',e=>{const b=e.target.closest('button');if(b){fa=b.dataset.x;renderLib()}});
 
 /* ---------- 设置 ---------- */
-function fillCfg(){$('cOwner').value=cfg.owner;$('cRepo').value=cfg.repo||'';$('cTok').value=cfg.token?'••••••••（已保存）':'';$('sName').value=cfg.name||''}
-$('sName').addEventListener('change',e=>{cfg.name=e.target.value.trim();saveCfg();renderToday()});
+function fillCfg(){$('cOwner').value=cfg.owner;$('cRepo').value=cfg.repo||'';$('cTok').value=cfg.token?'••••••••（已保存）':''}
 $('cSave').onclick=async()=>{const owner=$('cOwner').value.trim(),repo=$('cRepo').value.trim()||'english-data',tk=$('cTok').value.trim();const token=tk.startsWith('••')?cfg.token:tk;
  if(!owner||!token){$('cMsg').textContent='请填写用户名和令牌';return}
  const old=Object.assign({},cfg);cfg.owner=owner;cfg.repo=repo;cfg.token=token;$('cMsg').textContent='正在检查仓库…';
