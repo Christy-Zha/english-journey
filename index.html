@@ -82,6 +82,8 @@ details.how{margin-top:12px;font-size:14px;background:var(--gsoft);border-radius
 .ms{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.ms input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--rose)}
 table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .ph-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:12px 0;border-top:1px solid var(--line)}.ph-item b{font-size:17px}
+.ctx{font-family:Georgia,serif;font-style:italic;font-size:13px;color:var(--mut)}.tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--rosed);margin-right:6px}
+.kf{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.kf button{min-height:30px;padding:2px 12px;font-size:13px;border-radius:999px}.kf button.on{background:var(--rose);color:#fff;border-color:transparent}
 .flash{text-align:center;padding:30px 16px}.flash .q{font-size:18px}.flash .a{font-size:22px;font-weight:700;margin-top:14px;color:var(--rosed)}
 .heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,14px);gap:3px;overflow-x:auto;padding-bottom:6px}
 .heat i{width:14px;height:14px;border-radius:4px;background:var(--soft)}.heat i.l1{background:#e9dff7}.heat i.l2{background:#c9b5ea}.heat i.l3{background:var(--lilac)}.heat i.l4{background:var(--rose)}
@@ -166,7 +168,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px;bord
     <div class="card"><h2>表达本</h2><p class="sm mut" style="margin:6px 0 10px">口语练习里学到的地道说法、自己卡壳查到的表达都记在这里。</p>
       <input id="pEn" placeholder="英文表达，例如：It's still under review."><input id="pZhIn" placeholder="中文意思 / 什么时候用" style="margin-top:8px">
       <div class="row" style="margin-top:8px"><button class="pri" id="addPh">加入</button><button id="reviewBtn">开始复习</button></div><div id="flash" class="hide"></div></div>
-    <div class="card"><input id="phSearch" placeholder="搜索表达本"><div class="xs mut" id="phCount" style="margin-top:6px"></div><div id="phList"></div></div>
+    <div class="card"><input id="phSearch" placeholder="搜索表达本"><div class="kf" id="kf"><button data-k="" class="on">全部</button><button data-k="word">生词</button><button data-k="fix">错句</button><button data-k="good">好表达</button><button data-k="other">其他</button></div><div class="xs mut" id="phCount" style="margin-top:6px"></div><div id="phList"></div></div>
   </div>
 </section>
 
@@ -475,11 +477,13 @@ $('logSh').onclick=()=>{addMin('sh',10);toast('已记入跟读 10 分钟')};$('l
 /* ---------- 表达本 ---------- */
 function addPhrase(en,zh,src){en=String(en||'').trim();if(!en)return;const id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);S.phrases[id]={id,en,zh:String(zh||''),src:src||'手动添加',t:Date.now(),seen:0,u:Date.now()};changed();renderPhrases();toast('已加入表达本')}
 function plist(){return Object.values(S.phrases).sort((a,b)=>b.t-a.t)}
-function renderPhrases(){const q=$('phSearch').value.trim().toLowerCase(),L=plist().filter(p=>!q||(p.en+p.zh).toLowerCase().includes(q));
+const KIND={word:'生词',fix:'错句',good:'好表达'};let kf='';const kOk=p=>!kf||(kf==='other'?!KIND[p.kind]:p.kind===kf);
+function renderPhrases(){const q=$('phSearch').value.trim().toLowerCase(),L=plist().filter(p=>(!q||(p.en+p.zh+(p.ctx||'')).toLowerCase().includes(q))&&kOk(p));
  $('phCount').textContent='共 '+Object.keys(S.phrases).length+' 条'+(q?'，匹配 '+L.length+' 条':'');
- $('phList').innerHTML=L.length?L.map(p=>`<div class="ph-item"><div><b>${esc(p.en)}</b><div class="sm mut">${esc(p.zh)}</div><div class="xs mut">${esc(p.src)} · 复习 ${p.seen||0} 次</div></div><div class="row"><button class="sbtn" data-sp="${esc(p.id)}">朗读</button><button class="sbtn" data-del="${esc(p.id)}">删除</button></div></div>`).join(''):'<p class="mut sm">还没有表达。练口语时学到的好说法，记在这里。</p>'}
+ $('phList').innerHTML=L.length?L.map(p=>`<div class="ph-item"><div><b>${esc(p.en)}</b><div class="sm mut">${esc(p.zh)}</div>${p.ctx?`<div class="ctx">${esc(p.ctx)}</div>`:''}<div class="xs mut">${KIND[p.kind]?`<span class="tag">${KIND[p.kind]}</span>`:''}${esc(p.src)} · 复习 ${p.seen||0} 次</div></div><div class="row"><button class="sbtn" data-sp="${esc(p.id)}">朗读</button><button class="sbtn" data-del="${esc(p.id)}">删除</button></div></div>`).join(''):'<p class="mut sm">还没有表达。练口语时学到的好说法，记在这里。</p>'}
 $('addPh').onclick=()=>{addPhrase($('pEn').value,$('pZhIn').value,'手动添加');$('pEn').value='';$('pZhIn').value=''};
 $('phSearch').addEventListener('input',renderPhrases);
+$('kf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;kf=b.dataset.k;document.querySelectorAll('#kf button').forEach(x=>x.classList.toggle('on',x===b));renderPhrases()});
 let lastDel=null;
 $('phList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.sp)speak(S.phrases[b.dataset.sp].en);
@@ -488,8 +492,8 @@ $('phList').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 $('toast').addEventListener('click',e=>{if(e.target.id==='undo'&&lastDel){const o=Object.assign({},lastDel,{u:Date.now()});delete S.del[o.id];S.phrases[o.id]=o;lastDel=null;changed();renderPhrases();toast('已恢复')}});
 let deck=[],di=0;
 function card(){const f=$('flash');if(di>=deck.length){f.innerHTML='<div class="flash"><b>这一轮复习完了，真棒</b></div>';return}const p=deck[di];
- f.innerHTML=`<div class="flash"><div class="xs mut">${di+1} / ${deck.length} · 先想英文怎么说</div><div class="q">${esc(p.zh||'（无中文提示）')}</div><div class="a hide" id="ans">${esc(p.en)}</div><div class="row" style="justify-content:center;margin-top:16px"><button id="reveal" class="pri">看答案</button><button id="nextC" class="hide">下一个</button></div></div>`}
-$('reviewBtn').onclick=()=>{deck=plist().sort((a,b)=>(a.seen||0)-(b.seen||0)).slice(0,15);if(!deck.length){toast('表达本还是空的');return}di=0;$('flash').classList.remove('hide');card()};
+ f.innerHTML=`<div class="flash"><div class="xs mut">${di+1} / ${deck.length} · 先想英文怎么说</div><div class="q">${esc(p.zh||'（无中文提示）')}</div><div class="a hide" id="ans">${esc(p.en)}${p.ctx?`<div class="ctx" style="margin-top:8px;font-weight:400">${esc(p.ctx)}</div>`:''}</div><div class="row" style="justify-content:center;margin-top:16px"><button id="reveal" class="pri">看答案</button><button id="nextC" class="hide">下一个</button></div></div>`}
+$('reviewBtn').onclick=()=>{deck=plist().filter(kOk).sort((a,b)=>(a.seen||0)-(b.seen||0)).slice(0,15);if(!deck.length){toast('表达本还是空的');return}di=0;$('flash').classList.remove('hide');card()};
 $('flash').addEventListener('click',e=>{if(e.target.id==='reveal'){$('ans').classList.remove('hide');e.target.classList.add('hide');$('nextC').classList.remove('hide');const p=deck[di];speak(p.en);S.phrases[p.id]=Object.assign({},p,{seen:(p.seen||0)+1,u:Date.now()});changed()}
  if(e.target.id==='nextC'){di++;card();renderPhrases()}});
 
